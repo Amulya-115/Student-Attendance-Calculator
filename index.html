@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2457d6">
+  <meta name="description" content="A simple student attendance percentage calculator.">
+  <title>Student Attendance Calculator</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand-mark" aria-hidden="true">✓</div>
+      <div>
+        <p class="eyebrow">STUDENT TOOLKIT</p>
+        <h1>Attendance Calculator</h1>
+        <p class="sub">Know where you stand. Plan your next classes.</p>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR ATTENDANCE</p>
+          <h2>Enter your class details</h2>
+        </div>
+        <span class="live-pill"><span></span> Quick calculator</span>
+      </div>
+
+      <form id="attendance-form">
+        <div class="field-grid">
+          <label class="field">
+            <span>Classes attended</span>
+            <input id="attended" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 42" required>
+          </label>
+          <label class="field">
+            <span>Total classes held</span>
+            <input id="total" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 50" required>
+          </label>
+          <label class="field field-wide">
+            <span>Required attendance (%)</span>
+            <input id="target" type="number" min="1" max="100" step="1" inputmode="numeric" value="75" required>
+            <small>Change this if your college has a different requirement.</small>
+          </label>
+        </div>
+        <div class="actions">
+          <button class="primary" type="submit">Calculate attendance <span aria-hidden="true">→</span></button>
+          <button class="secondary" id="reset" type="button">Reset</button>
+        </div>
+      </form>
+      <p class="privacy-note">Your entries are saved only in this browser on this device. They are not sent to a server.</p>
+    </section>
+
+    <section id="results" class="results" aria-live="polite" hidden>
+      <div class="result-main">
+        <div>
+          <p class="eyebrow">CURRENT ATTENDANCE</p>
+          <div class="percentage-line"><strong id="percentage">0%</strong><span id="status" class="status">—</span></div>
+          <p id="summary" class="summary">Your calculation will appear here.</p>
+        </div>
+        <div class="ring" id="ring" role="img" aria-label="Attendance percentage">
+          <div class="ring-inner"><strong id="ring-value">0%</strong><span>attended</span></div>
+        </div>
+      </div>
+      <div class="stat-grid">
+        <article class="stat-card">
+          <span>Classes to attend</span>
+          <strong id="needed">—</strong>
+          <small id="needed-note">To reach your target</small>
+        </article>
+        <article class="stat-card">
+          <span>Classes you can miss</span>
+          <strong id="can-miss">—</strong>
+          <small id="miss-note">While staying at target</small>
+        </article>
+      </div>
+      <p class="disclaimer">This calculator assumes every future class has equal weight and that attended classes count as present. Follow your college's official attendance rules.</p>
+    </section>
+
+    <footer>
+      <span>Student Attendance Calculator</span>
+      <span>Simple · Private · Mobile-friendly</span>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
